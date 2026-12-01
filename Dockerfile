@@ -11,7 +11,7 @@
 #
 ####
 # Exercism deploys this test runner as a linux/amd64 image.
-FROM ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 
 ARG ROC_VERSION="0.1.0_RC1"
 ARG ROC_SHA256="043c426ea85dcdbd427951eaed246f0c10c171d988f2598782233a6dae43379d"
