@@ -13,8 +13,8 @@
 # Exercism deploys this test runner as a linux/amd64 image.
 FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 
-ARG ROC_VERSION="0.1.0_RC1"
-ARG ROC_SHA256="043c426ea85dcdbd427951eaed246f0c10c171d988f2598782233a6dae43379d"
+ARG ROC_VERSION="0.1.0"
+ARG ROC_SHA256="40f3e43f762dbf18597201739a6f645badcd05edbf9ea353805c5453a9336cfd"
 
 RUN apt-get update --fix-missing \
     && apt-get upgrade --yes \
