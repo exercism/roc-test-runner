@@ -1,4 +1,6 @@
 {
-  "version": 1,
+  "features": {
+    "tests": []
+  },
   "status": "pass"
 }
