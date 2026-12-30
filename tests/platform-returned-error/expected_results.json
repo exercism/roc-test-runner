@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "features": {
+    "tests": []
+  },
   "status": "fail",
   "message": "\u001b[90mRoc compiler version \u001b[36m0.1.0\u001b[0m\nProgram exited with error: TestsFailed({ failed: 2, passed: 1 })"
 }

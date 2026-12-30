@@ -31,6 +31,9 @@ mkdir -p "${3%/}"
 output_dir=$(realpath "${3%/}")
 results_file="${output_dir}/results.json"
 
+# The features this test runner supports, as listed in every results.json.
+features='{"tests": []}'
+
 echo "${slug}: testing..."
 
 # Run the tests for the provided implementation file and capture the compiler
@@ -64,7 +67,7 @@ test_output=$(cat "$work/output")
 # Write the results.json file based on the exit code of the command that was
 # just executed that tested the implementation file
 if (( "$test_status" == 0 )); then
-    jq -n '{version: 1, status: "pass"}' > "${results_file}"
+    jq -n --argjson features "${features}" '{features: $features, status: "pass"}' > "${results_file}"
 else
     # OPTIONAL: Sanitize the output
     # In some cases, the test output might be overly verbose, in which case stripping
@@ -91,8 +94,8 @@ else
     else
         roc_status="error"
     fi
-    jq -n --arg output "${sanitized_test_output}" --arg status "${roc_status}" '
-        {version: 1, status: $status, message: $output}
+    jq -n --argjson features "${features}" --arg output "${sanitized_test_output}" --arg status "${roc_status}" '
+        {features: $features, status: $status, message: $output}
     ' > "${results_file}"
 fi
 
